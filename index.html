@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17253a">
+  <title>Рандомайзер тестов — Дарующие</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="questions.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Рандомайзер тестов — главная">
+        <span class="brand-mark" aria-hidden="true">Д</span>
+        <span class="brand-copy">
+          <strong>Дарующие</strong>
+          <span>рандомайзер тестов</span>
+        </span>
+      </a>
+      <a class="source-link" href="https://docs.google.com/document/d/1Sh4ovIFnq6blgCz_1v3TLihD9z0KiHl_Gvp5LzLkd6o/edit?tab=t.8uvgmhko0wxk" target="_blank" rel="noreferrer">
+        База вопросов <span aria-hidden="true">↗</span>
+      </a>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Пять уроков · один готовый тест</p>
+        <h1 id="page-title">Тест, который<br><span>собирается сам.</span></h1>
+        <p class="intro-copy">Выбери урок — и получи готовый вариант по шаблону. В каждом тесте 3 вопроса викторины и 7 вопросов с вариантами ответа.</p>
+      </section>
+
+      <section class="generator-card" aria-labelledby="generator-title">
+        <div class="card-heading">
+          <div class="step-number" aria-hidden="true">01</div>
+          <div>
+            <h2 id="generator-title">Выбери урок</h2>
+            <p>Вопросы будут взяты только из выбранной темы.</p>
+          </div>
+        </div>
+
+        <form id="generator-form">
+          <label id="lesson-select-label" for="lesson-trigger">Номер урока</label>
+          <div class="form-controls">
+            <div class="select-wrap" id="lesson-picker">
+              <button class="lesson-trigger" id="lesson-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="lesson-options">
+                <span class="lesson-trigger-mark" aria-hidden="true">✦</span>
+                <span class="lesson-trigger-copy">
+                  <strong id="selected-lesson">Выбери урок из списка</strong>
+                  <small id="selected-lesson-hint">Пять уроков — один готовый тест</small>
+                </span>
+                <span class="select-chevron" aria-hidden="true"></span>
+              </button>
+              <div class="lesson-options" id="lesson-options" role="listbox" aria-labelledby="lesson-select-label" hidden>
+                <div class="lesson-options-header" role="presentation">Общие уроки</div>
+              </div>
+            </div>
+            <button class="button button-primary" type="submit">
+              <span>Составить тест</span>
+              <span class="button-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </form>
+
+        <p class="selection-note"><span class="note-dot" aria-hidden="true"></span> Вопросы в одном тесте не повторяются, а викторина показывается без ответов.</p>
+        <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="result-section" id="result-section" aria-labelledby="result-title" hidden>
+        <div class="result-heading">
+          <div class="result-title-wrap">
+            <p class="eyebrow"><span class="eyebrow-line"></span> Готовый вариант</p>
+            <h2 id="result-title">Тест сформирован</h2>
+          </div>
+          <div class="result-actions">
+            <button class="button button-secondary" id="regenerate-button" type="button">
+              <span aria-hidden="true">↻</span> Другой вариант
+            </button>
+            <button class="button button-copy" id="copy-button" type="button">
+              <span class="copy-icon" aria-hidden="true">▢</span> Скопировать
+            </button>
+          </div>
+        </div>
+        <div class="test-summary" aria-label="Состав теста">
+          <span><i class="summary-dot quiz-dot" aria-hidden="true"></i>3 вопроса викторины</span>
+          <span><i class="summary-dot options-dot" aria-hidden="true"></i>7 вопросов с вариантами</span>
+        </div>
+        <label class="sr-only" for="test-output">Текст готового теста</label>
+        <textarea id="test-output" class="test-output" readonly spellcheck="false"></textarea>
+        <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span class="footer-mark" aria-hidden="true">✳</span>
+      <span>Собрано по базе вопросов общих уроков</span>
+    </footer>
+  </div>
+</body>
+</html>
